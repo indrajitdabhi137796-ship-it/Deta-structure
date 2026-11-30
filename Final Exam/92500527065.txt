@@ -1,0 +1,88 @@
+Q-1]We are required to implement a stack (LIFO) using queues and support the operations
+push
+push, 
+pop
+pop, 
+top
+top, and 
+empty
+empty.
+
+Ans.
+from collections import deque
+
+class StackUsingQueues:
+    def __init__(self):
+        self.q1 = deque()
+        self.q2 = deque()
+
+    def push(self, x):
+        self.q1.append(x)
+
+    def pop(self):
+        if self.empty():
+            return None
+            self.q2.append(self.q1.popleft())
+        while len(self.q1) > 1:
+
+
+        ans = self.q1.popleft()
+        self.q1, self.q2 = self.q2, self.q1
+
+        return ans
+
+    def top(self):
+        if self.empty():
+            return None
+
+        while len(self.q1) > 1:
+            self.q2.append(self.q1.popleft())
+
+        ans = self.q1.popleft()
+        self.q2.append(ans)
+
+        self.q1, self.q2 = self.q2, self.q1
+
+        return ans
+
+    def empty(self):
+        return len(self.q1) == 0
+
+
+
+Oue-2]Chef wants to implement a queue that follows the First-In-First-Out (FIFO) principle using only two stacks.
+Stacks support operations such as push, pop, peek, size, and isEmpty.
+
+Chef needs to design a queue using only stack operations such that it behaves exactly like a normal queue and each operation runs in amortized 
+O
+(
+1
+)
+O(1) time.
+
+
+Ans.
+class QueueUsingStacks:
+    def __init__(self):
+        self.inStack = []
+        self.outStack = []
+
+    def pushElement(self, x):
+        self.inStack.append(x)
+
+    def popElement(self):
+        if not self.outStack:
+            while self.inStack:
+                self.outStack.append(self.inStack.pop())
+        return self.outStack.pop()
+
+    def peekElement(self):
+        if not self.outStack:
+            while self.inStack:
+                self.outStack.append(self.inStack.pop())
+        return self.outStack[-1]
+
+    def isEmptyResult(self):
+        return not self.inStack and not self.outStack
+
+
